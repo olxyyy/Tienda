@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Audios</title>
+<style>
+  body {
+    background: #000;
+    margin: 0;
+    padding: 30px 10px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+  }
+  .item { text-align: center; }
+  .item img {
+    width: 220px;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto 10px;
+  }
+  audio { width: 220px; }
+</style>
+</head>
+<body>
+
+  <!-- Cada bloque: gif idle (quieto/reposo), gif hablando, y su audio -->
+  <div class="item">
+    <img src="idle1.gif" data-idle="idle1.gif" data-hablando="hablando1.gif" alt="">
+    <audio controls src="1.ogg"></audio>
+  </div>
+
+  <div class="item">
+    <img src="idle2.gif" data-idle="idle2.gif" data-hablando="hablando2.gif" alt="">
+    <audio controls src="2.ogg"></audio>
+  </div>
+
+  <div class="item">
+    <img src="idle3.gif" data-idle="idle3.gif" data-hablando="hablando3.gif" alt="">
+    <audio controls src="3.ogg"></audio>
+  </div>
+
+  <div class="item">
+    <img src="idle4.gif" data-idle="idle4.gif" data-hablando="hablando4.gif" alt="">
+    <audio controls src="4.ogg"></audio>
+  </div>
+
+<script>
+  document.querySelectorAll('.item').forEach(item => {
+    const img = item.querySelector('img');
+    const audio = item.querySelector('audio');
+
+    audio.addEventListener('play', () => { img.src = img.dataset.hablando; });
+    audio.addEventListener('pause', () => { img.src = img.dataset.idle; });
+    audio.addEventListener('ended', () => { img.src = img.dataset.idle; });
+  });
+</script>
+
+</body>
+</html>
