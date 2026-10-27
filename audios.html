@@ -8,14 +8,24 @@
 <style>
   body {
     background: #000;
+    color: #fff;
+    font-family: Arial, sans-serif;
     margin: 0;
     padding: 30px 10px;
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
+    align-items: flex-start;
     gap: 30px;
   }
-  .item { text-align: center; }
+  .item {
+    width: 280px;
+    text-align: center;
+  }
+  .item h2 {
+    margin: 0 0 10px;
+    font-size: 28px;
+  }
   .item img {
     width: 220px;
     height: 220px;
@@ -23,30 +33,69 @@
     display: block;
     margin: 0 auto 10px;
   }
-  audio { width: 220px; }
+  audio { width: 250px; }
+  .texto {
+    text-align: left;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-top: 12px;
+    white-space: pre-line;
+  }
 </style>
 </head>
 <body>
 
-  <!-- Cada bloque: gif idle (quieto/reposo), gif hablando, y su audio -->
   <div class="item">
+    <h2>1-</h2>
     <img src="idle1.gif" data-idle="idle1.gif" data-hablando="hablando1.gif" alt="">
     <audio controls src="1.ogg"></audio>
+    <div class="texto">&#8220;Buenos d&#237;as, somos el equipo del grupo 3-1. Nuestro proyecto es una maqueta interactiva que simula un programa de Scratch usando un diagrama de flujo y una ventana deslizante.
+
+Elegimos el tema del D&#237;a de Muertos, que se celebra el 1 y 2 de noviembre. Es una tradici&#243;n mexicana para recordar a las personas que ya fallecieron. Se cree que en esas fechas las almas regresan a visitar a su familia. Es Patrimonio Cultural Inmaterial de la Humanidad desde 2008, seg&#250;n la UNESCO.
+
+Nuestra historia trata de un personaje que muere y hace el viaje de su alma hasta llegar al lugar donde descansan los muertos.&#8221;</div>
   </div>
 
   <div class="item">
+    <h2>2-</h2>
     <img src="idle2.gif" data-idle="idle2.gif" data-hablando="hablando2.gif" alt="">
     <audio controls src="2.ogg"></audio>
+    <div class="texto">&#8220;Nuestra maqueta es un diagrama de flujo. Cada figura tiene un significado:
+
+El &#243;valo verde es el inicio y el fin.
+El rect&#225;ngulo azul es una acci&#243;n, algo que el personaje hace.
+El rombo amarillo es una decisi&#243;n, donde el programa elige un camino con s&#237; o no.
+
+Los pasos van en secuencia, uno detr&#225;s de otro, y las flechas muestran el camino.
+
+En los rect&#225;ngulos de acci&#243;n hay una ventana. Por ah&#237; pasa una tira con los dibujos del personaje, que son los disfraces. Cada disfraz es un estado distinto. Al jalar la tira, el dibujo cambia, igual que el bloque &#8216;siguiente disfraz&#8217; de Scratch.
+
+Nuestra decisi&#243;n es: &#191;hay una ofrenda que lo llame? Es como un &#8216;si... entonces&#8217; de Scratch: si hay ofrenda, avanza; si no, espera y vuelve a preguntar.&#8221;</div>
   </div>
 
   <div class="item">
+    <h2>3-</h2>
     <img src="idle3.gif" data-idle="idle3.gif" data-hablando="hablando3.gif" alt="">
     <audio controls src="3.ogg"></audio>
+    <div class="texto">&#8220;Les mostramos c&#243;mo funciona:
+
+Ponemos el dedo en INICIO. El personaje est&#225; vivo.
+Seguimos la flecha al primer rect&#225;ngulo y jalamos la tira: el personaje muere.
+Llegamos a la decisi&#243;n: &#191;hay ofrenda? S&#237;, entonces avanzamos. Si no hubiera, regresar&#237;a y esperar&#237;a.
+Jalamos la tira otra vez: su alma se transforma en calavera.
+Sigue el camino de cempas&#250;chil y jalamos la tira: la calavera se vuelve colorida.
+Llega al FIN, donde descansa. El &#250;ltimo dibujo lo muestra tranquilo.&#8221;</div>
   </div>
 
   <div class="item">
+    <h2>4-</h2>
     <img src="idle4.gif" data-idle="idle4.gif" data-hablando="hablando4.gif" alt="">
     <audio controls src="4.ogg"></audio>
+    <div class="texto">&#8220;En el D&#237;a de Muertos se coloca una ofrenda, un altar con fotos, comida, pan de muerto y velas para recibir a las almas.
+
+La flor de cempas&#250;chil es naranja, y se dice que su color y aroma gu&#237;an a las almas hacia su casa. Las velas y el copal iluminan el camino, y el papel picado representa el viento y la uni&#243;n entre la vida y la muerte.
+
+El lugar donde descansan los muertos, en la tradici&#243;n mexica, se llama Mictl&#225;n. En la pel&#237;cula Coco se parece a la Tierra de los Muertos.</div>
   </div>
 
 <script>
