@@ -3,19 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TIENDA</title>
+  <title>TIENDA DE PURGA</title>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      user-select: none;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
 
     body {
-      background-color: #000000;
-      color: #ffffff;
+      background-color: #000;
+      color: #fff;
       font-family: 'Press Start 2P', monospace;
       display: flex;
       flex-direction: column;
@@ -24,167 +19,114 @@
       min-height: 100vh;
     }
 
-    .header {
-      text-align: center;
-      margin-bottom: 30px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 15px;
-    }
+    .header { text-align: center; margin-bottom: 20px; display: flex; flex-direction: column; align-items: center; gap: 15px; }
 
     .tenna-gif-container {
-      width: 320px;
-      height: 90px;
-      border: 2px dashed #ff00ff;
-      background-color: #111111;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
+      width: 320px; height: 90px;
+      border: 2px dashed #ff00ff; background-color: #111;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .tenna-gif-container img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+    .shop-subtitle { color: #0f0; font-size: 0.9rem; letter-spacing: 2px; }
+
+    /* Saldo */
+    .wallet {
+      border: 2px solid #0f0; padding: 10px 16px; margin-bottom: 18px;
+      font-size: 0.7rem; color: #0f0; text-align: center;
     }
 
-    .tenna-gif-container img {
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
+    /* Botones principales */
+    .tabs { display: flex; gap: 10px; width: 100%; max-width: 900px; margin-bottom: 20px; flex-wrap: wrap; }
+    .tab {
+      flex: 1; min-width: 150px;
+      background: #000; color: #fff; border: 3px solid #ff0000;
+      font-family: 'Press Start 2P', monospace; font-size: 0.7rem;
+      padding: 14px 8px; cursor: pointer;
     }
+    .tab:hover { background: #220000; }
+    .tab.active { background: #ff0000; box-shadow: 3px 3px #880000; }
+    .tab:focus-visible, .btn-buy:focus-visible, .btn-refund:focus-visible, .btn-sell:focus-visible { outline: 3px solid #ffff00; outline-offset: 2px; }
 
-    .shop-subtitle {
-      color: #00ff00;
-      font-size: 0.9rem;
-      letter-spacing: 2px;
+    /* Mensajes */
+    .msg {
+      width: 100%; max-width: 900px; min-height: 28px; margin-bottom: 15px;
+      font-size: 0.6rem; text-align: center; line-height: 1.6; color: #0ff;
     }
+    .msg.error { color: #ff5555; }
+
+    .view { width: 100%; max-width: 900px; display: none; }
+    .view.active { display: block; }
 
     .grid-container {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 15px;
-      width: 100%;
-      max-width: 900px;
-      margin-bottom: 40px;
+      gap: 15px; width: 100%; margin-bottom: 30px;
     }
 
     .prize-card {
-      border: 3px solid #ff0000;
-      background-color: #000000;
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
+      border: 3px solid #f00; background: #000; padding: 10px;
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
     }
-
     .image-container {
-      width: 100%;
-      height: 140px;
-      background-color: #111111;
-      border: 1px dashed #444444;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 10px;
-      overflow: hidden;
+      width: 100%; height: 140px; background: #111; border: 1px dashed #444;
+      display: flex; align-items: center; justify-content: center; margin-bottom: 10px; overflow: hidden;
     }
-
-    .prize-img {
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-    }
+    .prize-img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .no-img { font-size: 0.5rem; color: #666; text-align: center; padding: 8px; }
 
     .prize-title {
-      font-size: 0.6rem;
-      color: #ffffff;
-      text-align: center;
-      line-height: 1.3;
-      margin-bottom: 8px;
-      min-height: 35px;
-      display: flex;
-      align-items: center;
+      font-size: 0.6rem; text-align: center; line-height: 1.3; margin-bottom: 8px;
+      min-height: 35px; display: flex; align-items: center;
     }
-
-    .prize-price {
-      font-size: 0.75rem;
-      color: #00ff00;
-      margin-bottom: 10px;
-    }
+    .prize-price { font-size: 0.75rem; color: #0f0; margin-bottom: 6px; }
+    .prize-stock { font-size: 0.5rem; color: #aaa; margin-bottom: 10px; }
+    .prize-stock.out { color: #ff5555; }
 
     .btn-buy {
-      background-color: #ff0000;
-      color: #ffffff;
-      border: none;
-      font-family: 'Press Start 2P', monospace;
-      font-size: 0.6rem;
-      padding: 8px 12px;
-      cursor: pointer;
-      width: 100%;
-      box-shadow: 2px 2px #880000;
+      background: #f00; color: #fff; border: none;
+      font-family: 'Press Start 2P', monospace; font-size: 0.6rem;
+      padding: 8px 12px; cursor: pointer; width: 100%; box-shadow: 2px 2px #800;
     }
+    .btn-buy:active { transform: translate(2px, 2px); box-shadow: none; }
+    .btn-buy:disabled { background: #444; color: #888; box-shadow: none; cursor: not-allowed; }
 
-    .btn-buy:active {
-      transform: translate(2px, 2px);
-      box-shadow: none;
-    }
-
-    .btn-buy.owned {
-      background-color: #444444;
-      color: #888888;
-      box-shadow: none;
-      cursor: not-allowed;
-    }
-
-    .inventory-section {
-      width: 100%;
-      max-width: 900px;
-      border: 2px solid #ffff00;
-      padding: 15px;
-      background-color: #050505;
-    }
-
-    .inventory-title {
-      font-size: 0.9rem;
-      color: #ffff00;
-      margin-bottom: 15px;
-      text-align: center;
-    }
-
-    .inventory-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
+    /* Inventario */
+    .inventory-section { width: 100%; border: 2px solid #ff0; padding: 15px; background: #050505; }
+    .inventory-title { font-size: 0.9rem; color: #ff0; margin-bottom: 15px; text-align: center; }
+    .inventory-list { display: flex; flex-direction: column; gap: 10px; }
     .inventory-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border: 1px solid #333333;
-      padding: 8px 12px;
-      background-color: #111111;
-      font-size: 0.6rem;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      border: 1px solid #333; padding: 8px 12px; background: #111; font-size: 0.6rem; line-height: 1.5;
     }
-
     .btn-refund {
-      background-color: #00ffff;
-      color: #000000;
-      border: none;
-      font-family: 'Press Start 2P', monospace;
-      font-size: 0.55rem;
-      padding: 6px 10px;
-      cursor: pointer;
-      font-weight: bold;
+      background: #0ff; color: #000; border: none; font-family: 'Press Start 2P', monospace;
+      font-size: 0.55rem; padding: 6px 10px; cursor: pointer; font-weight: bold; flex-shrink: 0;
     }
+    .btn-refund:hover { background: #fff; }
+    .empty-msg { font-size: 0.6rem; color: #666; text-align: center; }
 
-    .btn-refund:hover {
-      background-color: #ffffff;
+    /* Formulario de venta */
+    .sell-box { border: 3px solid #ff00ff; padding: 18px; background: #050505; }
+    .sell-box h2 { font-size: 0.8rem; color: #ff00ff; margin-bottom: 8px; text-align: center; }
+    .sell-hint { font-size: 0.5rem; color: #aaa; text-align: center; line-height: 1.7; margin-bottom: 16px; }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 0.55rem; margin-bottom: 6px; color: #ff0; }
+    .field input[type="text"], .field input[type="number"] {
+      width: 100%; background: #111; color: #fff; border: 2px solid #444; padding: 10px;
+      font-family: 'Press Start 2P', monospace; font-size: 0.6rem; user-select: text;
     }
+    .field input:focus { border-color: #ff00ff; outline: none; }
+    .field input[type="file"] { font-family: 'Press Start 2P', monospace; font-size: 0.5rem; color: #aaa; width: 100%; }
+    .payout { font-size: 0.6rem; color: #0f0; margin-bottom: 14px; text-align: center; }
+    .btn-sell {
+      background: #ff00ff; color: #000; border: none; width: 100%;
+      font-family: 'Press Start 2P', monospace; font-size: 0.65rem; padding: 12px;
+      cursor: pointer; box-shadow: 2px 2px #800080;
+    }
+    .btn-sell:active { transform: translate(2px, 2px); box-shadow: none; }
 
-    .empty-msg {
-      font-size: 0.6rem;
-      color: #666666;
-      text-align: center;
-    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
   </style>
 </head>
 <body>
@@ -196,123 +138,197 @@
     <div class="shop-subtitle">TIENDA</div>
   </div>
 
-  <div class="grid-container" id="prizes-grid"></div>
+  <div class="wallet">TU SALDO: <span id="balance">0</span> PESOS</div>
 
-  <div class="inventory-section">
-    <div class="inventory-title">INVENTARIO</div>
-    <div class="inventory-list" id="inventory-list">
-      <div class="empty-msg">VACÍO</div>
+  <div class="tabs" role="tablist">
+    <button class="tab active" data-view="comprar" role="tab">COMPRAR</button>
+    <button class="tab" data-view="vender" role="tab">VENDER</button>
+    <button class="tab" data-view="reembolsar" role="tab">REEMBOLSAR</button>
+  </div>
+
+  <div class="msg" id="msg" aria-live="polite"></div>
+
+  <!-- COMPRAR -->
+  <div class="view active" id="view-comprar">
+    <div class="grid-container" id="prizes-grid"></div>
+  </div>
+
+  <!-- VENDER -->
+  <div class="view" id="view-vender">
+    <div class="sell-box">
+      <h2>VENDE TU OBJETO</h2>
+      <div class="sell-hint">SIN PREGUNTAS Y SIN JUZGAR.<br>LA TIENDA TE PAGA LA MITAD DEL PRECIO QUE PONGAS.<br>SOLO OBJETOS INOFENSIVOS Y LEGALES.</div>
+      <div class="field">
+        <label for="sell-name">NOMBRE DEL OBJETO</label>
+        <input type="text" id="sell-name" maxlength="50" placeholder="EJ: CALCETIN SIN PAREJA">
+      </div>
+      <div class="field">
+        <label for="sell-price">PRECIO DE VENTA (PESOS)</label>
+        <input type="number" id="sell-price" min="2" max="500" value="40">
+      </div>
+      <div class="field">
+        <label for="sell-photo">FOTO (OPCIONAL)</label>
+        <input type="file" id="sell-photo" accept="image/*">
+      </div>
+      <div class="payout">TE PAGAMOS: <span id="payout">20</span> PESOS</div>
+      <button class="btn-sell" id="btn-sell">VENDER OBJETO</button>
+    </div>
+  </div>
+
+  <!-- REEMBOLSAR (inventario) -->
+  <div class="view" id="view-reembolsar">
+    <div class="inventory-section">
+      <div class="inventory-title">INVENTARIO</div>
+      <div class="inventory-list" id="inventory-list"></div>
     </div>
   </div>
 
   <script>
+    const START_BALANCE = 200;
+
+    // Precios del documento del proyecto (en pesos)
     const items = [
-      {
-        id: "objeto_1",
-        name: "GELATINA DE SALCHICHA TIBIA",
-        price: 45,
-        image: "objeto1.jpg"
-      },
-      {
-        id: "objeto_2",
-        name: "FRASCO CON DIENTES ENCONTRADO EN EL METRO",
-        price: 120,
-        image: "objeto2.jpg"
-      },
-      {
-        id: "objeto_3",
-        name: "OJOS EN FRASCO QUE TE MIRAN FIJAMENTE",
-        price: 250,
-        image: "objeto3.jpg"
-      },
-      {
-        id: "objeto_4",
-        name: "TORTA DE JAMON SELLADA AL VACÍO DE 2004",
-        price: 85,
-        image: "objeto4.png"
-      },
-      {
-        id: "objeto_5",
-        name: "CALCETIN SOLITARIO SIEMPRE HUMEDO",
-        price: 30,
-        image: "objeto5.png"
-      }
+      { id: "objeto_5", name: "CALCETIN SOLITARIO SIEMPRE HUMEDO",        price: 15,  stock: 3, image: "objeto5.png" },
+      { id: "objeto_1", name: "GELATINA DE SALCHICHA TIBIA",              price: 25,  stock: 3, image: "objeto1.jpg" },
+      { id: "objeto_4", name: "TORTA DE JAMON SELLADA AL VACÍO DE 2004",  price: 40,  stock: 2, image: "objeto4.png" },
+      { id: "objeto_2", name: "FRASCO CON DIENTES ENCONTRADO EN EL METRO", price: 60,  stock: 2, image: "objeto2.jpg" },
+      { id: "objeto_3", name: "OJOS EN FRASCO QUE TE MIRAN FIJAMENTE",    price: 100, stock: 1, image: "objeto3.jpg" }
     ];
 
-    const purchasedIds = new Set();
+    let balance = START_BALANCE;
+    const inventory = {};   // id -> cantidad que tiene el cliente
+    let customCount = 0;
+
+    const $ = id => document.getElementById(id);
+    const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+    function showMsg(text, isError) {
+      const m = $('msg');
+      m.textContent = text;
+      m.className = 'msg' + (isError ? ' error' : '');
+    }
+
+    function renderBalance() { $('balance').textContent = balance; }
+
+    function imgHTML(item) {
+      if (!item.image) return '<div class="no-img">SIN FOTO</div>';
+      return `<img src="${item.image}" alt="${esc(item.name)}" class="prize-img"
+               onerror="this.outerHTML='<div class=&quot;no-img&quot;>SIN FOTO</div>'">`;
+    }
 
     function renderGrid() {
-      const grid = document.getElementById('prizes-grid');
+      const grid = $('prizes-grid');
       grid.innerHTML = '';
-
       items.forEach(item => {
-        const isOwned = purchasedIds.has(item.id);
+        const out = item.stock <= 0;
         const card = document.createElement('div');
         card.className = 'prize-card';
-
         card.innerHTML = `
-          <div class="image-container">
-            <img src="${item.image}" alt="${item.name}" class="prize-img">
-          </div>
-          <div class="prize-title">${item.name}</div>
-          <div class="prize-price">${item.price} KROMER</div>
-          <button 
-            class="btn-buy ${isOwned ? 'owned' : ''}" 
-            onclick="handleBuy('${item.id}')"
-            ${isOwned ? 'disabled' : ''}
-          >
-            ${isOwned ? 'ADQUIRIDO' : 'COMPRAR'}
-          </button>
+          <div class="image-container">${imgHTML(item)}</div>
+          <div class="prize-title">${esc(item.name)}</div>
+          <div class="prize-price">${item.price} PESOS</div>
+          <div class="prize-stock ${out ? 'out' : ''}">${out ? 'AGOTADO' : 'QUEDAN: ' + item.stock}</div>
+          <button class="btn-buy" data-buy="${item.id}" ${out ? 'disabled' : ''}>${out ? 'AGOTADO' : 'COMPRAR'}</button>
         `;
         grid.appendChild(card);
       });
     }
 
     function renderInventory() {
-      const list = document.getElementById('inventory-list');
-      if (purchasedIds.size === 0) {
+      const list = $('inventory-list');
+      const owned = items.filter(i => inventory[i.id] > 0);
+      if (owned.length === 0) {
         list.innerHTML = '<div class="empty-msg">VACÍO</div>';
         return;
       }
-
       list.innerHTML = '';
-      items.forEach(item => {
-        if (purchasedIds.has(item.id)) {
-          const row = document.createElement('div');
-          row.className = 'inventory-item';
-          row.innerHTML = `
-            <span>${item.name} - ${item.price} KROMER</span>
-            <button class="btn-refund" onclick="handleRefund('${item.id}')">REEMBOLSAR</button>
-          `;
-          list.appendChild(row);
-        }
+      owned.forEach(item => {
+        const row = document.createElement('div');
+        row.className = 'inventory-item';
+        row.innerHTML = `
+          <span>${esc(item.name)} x${inventory[item.id]} - ${item.price} PESOS c/u</span>
+          <button class="btn-refund" data-refund="${item.id}">REEMBOLSAR</button>
+        `;
+        list.appendChild(row);
       });
     }
 
-    function handleBuy(itemId) {
-      const item = items.find(i => i.id === itemId);
+    function renderAll() { renderBalance(); renderGrid(); renderInventory(); }
+
+    function handleBuy(id) {
+      const item = items.find(i => i.id === id);
       if (!item) return;
-
-      purchasedIds.add(itemId);
-      renderGrid();
-      renderInventory();
-
-      console.log("Comprado localmente:", item.name);
+      if (item.stock <= 0) return showMsg('ESE OBJETO YA SE AGOTÓ.', true);
+      if (balance < item.price) return showMsg('NO TE ALCANZA. TE FALTAN ' + (item.price - balance) + ' PESOS.', true);
+      balance -= item.price;
+      item.stock--;
+      inventory[id] = (inventory[id] || 0) + 1;
+      showMsg('COMPRASTE: ' + item.name + ' (-' + item.price + ' PESOS)');
+      renderAll();
     }
 
-    function handleRefund(itemId) {
-      const item = items.find(i => i.id === itemId);
-      if (!item) return;
-
-      purchasedIds.delete(itemId);
-      renderGrid();
-      renderInventory();
-
-      console.log("Reembolsado localmente:", item.name);
+    function handleRefund(id) {
+      const item = items.find(i => i.id === id);
+      if (!item || !(inventory[id] > 0)) return;
+      inventory[id]--;
+      item.stock++;                // el objeto vuelve al stock
+      balance += item.price;       // se regresa tu dinero, sin preguntas
+      showMsg('REEMBOLSO: ' + item.name + ' (+' + item.price + ' PESOS). VUELVE AL STOCK.');
+      renderAll();
     }
 
-    renderGrid();
-    renderInventory();
+    function handleSell() {
+      const name = $('sell-name').value.trim().toUpperCase();
+      const price = parseInt($('sell-price').value, 10);
+      if (!name) return showMsg('ESCRIBE EL NOMBRE DEL OBJETO.', true);
+      if (!price || price < 2 || price > 500) return showMsg('EL PRECIO DEBE SER DE 2 A 500 PESOS.', true);
+
+      const payout = Math.floor(price / 2);
+      const file = $('sell-photo').files[0];
+
+      const finish = (imageData) => {
+        customCount++;
+        items.push({ id: 'custom_' + customCount, name, price, stock: 1, image: imageData || null });
+        balance += payout;
+        $('sell-name').value = '';
+        $('sell-photo').value = '';
+        showMsg('VENDISTE: ' + name + ' (+' + payout + ' PESOS). YA ESTÁ EN LA TIENDA.');
+        renderAll();
+      };
+
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = () => finish(reader.result);
+        reader.onerror = () => finish(null);
+        reader.readAsDataURL(file);
+      } else {
+        finish(null);
+      }
+    }
+
+    // Cambio de pestañas
+    document.querySelectorAll('.tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t === tab));
+        document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + tab.dataset.view));
+        showMsg('');
+      });
+    });
+
+    document.addEventListener('click', e => {
+      const buy = e.target.closest('[data-buy]');
+      if (buy) return handleBuy(buy.dataset.buy);
+      const ref = e.target.closest('[data-refund]');
+      if (ref) return handleRefund(ref.dataset.refund);
+    });
+
+    $('btn-sell').addEventListener('click', handleSell);
+    $('sell-price').addEventListener('input', () => {
+      const p = parseInt($('sell-price').value, 10);
+      $('payout').textContent = p > 0 ? Math.floor(p / 2) : 0;
+    });
+
+    renderAll();
   </script>
 </body>
 </html>
